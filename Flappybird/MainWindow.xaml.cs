@@ -58,7 +58,7 @@ namespace Flappybird
                 if(tickCount % 2 == 0)
                 {
                     Image raindrop = new Image();
-                    raindrop.Source = new BitmapImage(new Uri("./raindrop.png", UriKind.Relative));
+                    raindrop.Source = new BitmapImage(new Uri("./Images/raindrop.png", UriKind.Relative));
                     raindrop.Width = 15;
                     raindrop.Height = 25;
                     raindrop.Stretch = Stretch.Fill;
@@ -225,8 +225,8 @@ namespace Flappybird
             Image pipeBottom = new Image();
             Image pipeTop = new Image();
 
-            pipeBottom.Source = new BitmapImage(new Uri("/pipe.png", UriKind.Relative));
-            pipeTop.Source = new BitmapImage(new Uri("/pipe.png", UriKind.Relative));
+            pipeBottom.Source = new BitmapImage(new Uri("/Images/pipe.png", UriKind.Relative));
+            pipeTop.Source = new BitmapImage(new Uri("/Images/pipe.png", UriKind.Relative));
 
             int topPipeHeight = rnd.Next(30, 180);
             int bottomPipeHeight = (int)((Pipe_path.ActualHeight - topPipeHeight) - lb_Bird.Height - rnd.Next(110, 190));
@@ -264,25 +264,25 @@ namespace Flappybird
             switch (lbx_backgroundselect.SelectedIndex)
             {
                 case 0:
-                    img_background.Source = new BitmapImage(new Uri("/plains.jpg", UriKind.Relative));
-                    img_background2.Source = new BitmapImage(new Uri("/plains.jpg", UriKind.Relative));
+                    img_background.Source = new BitmapImage(new Uri("/Images/plains.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/Images/plains.jpg", UriKind.Relative));
 
                     break;
                 case 1:
-                    img_background.Source = new BitmapImage(new Uri("/desert.jpg", UriKind.Relative));
-                    img_background2.Source = new BitmapImage(new Uri("/desert.jpg", UriKind.Relative));
+                    img_background.Source = new BitmapImage(new Uri("/Images/desert.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/Images/desert.jpg", UriKind.Relative));
 
 
                     break;
                 case 2:
-                    img_background.Source = new BitmapImage(new Uri("/rainforest.jpg", UriKind.Relative));
-                    img_background2.Source = new BitmapImage(new Uri("/rainforest.jpg", UriKind.Relative));
+                    img_background.Source = new BitmapImage(new Uri("/Images/rainforest.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/Images/rainforest.jpg", UriKind.Relative));
 
 
                     break;
                 case 3:
-                    img_background.Source = new BitmapImage(new Uri("/iceberg.jpg", UriKind.Relative));
-                    img_background2.Source = new BitmapImage(new Uri("/iceberg.jpg", UriKind.Relative));
+                    img_background.Source = new BitmapImage(new Uri("/Images/iceberg.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/Images/iceberg.jpg", UriKind.Relative));
 
 
                     break;

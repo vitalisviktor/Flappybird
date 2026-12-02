@@ -19,28 +19,28 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="desert.jpg">
+    <Resource Include="Images\desert.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="iceberg.jpg">
+    <Resource Include="Images\iceberg.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
 
   <ItemGroup>
-    <Resource Include="bird.png">
+    <Resource Include="Images\bird.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="pipe.png">
+    <Resource Include="Images\pipe.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="plains.jpg">
+    <Resource Include="Images\plains.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="raindrop.png">
+    <Resource Include="Images\raindrop.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
-    <Resource Include="rainforest.jpg">
+    <Resource Include="Images\rainforest.jpg">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
