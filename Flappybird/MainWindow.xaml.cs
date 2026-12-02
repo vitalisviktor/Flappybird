@@ -37,7 +37,6 @@ namespace Flappybird
 
             lbx_backgroundselect.ItemsSource = backgrounds;
             lbx_backgroundselect.SelectedItem = backgrounds[0];
-            //stopwatch = new Stopwatch();
             tickCount = 0;
             fallSpeed = 1;
             flip = 0;
@@ -122,8 +121,8 @@ namespace Flappybird
             }
 
 
-            Canvas.SetLeft(img_background2, Canvas.GetLeft(img_background2) - 1);
-            Canvas.SetLeft(img_background, Canvas.GetLeft(img_background) - 1);
+            Canvas.SetLeft(img_background2, Canvas.GetLeft(img_background2) - 0.5);
+            Canvas.SetLeft(img_background, Canvas.GetLeft(img_background) - 0.5);
 
             if (flip > 0)
             {
@@ -133,13 +132,16 @@ namespace Flappybird
 
             if (Canvas.GetTop(lb_Bird) <= -15)
             {
+
                 Lose();
+                Pipe_path.Children.Clear();
 
 
             }
             else if (Canvas.GetTop(lb_Bird) >= Bird_path.ActualHeight - 20)
             {
                 Lose();
+                Pipe_path.Children.Clear();
 
             }
             else
@@ -215,9 +217,9 @@ namespace Flappybird
                 goingUp = jumpStrength;
                 fallSpeed = 1;
 
-                if (rnd.Next(0, 50) == 1)
+                if (rnd.Next(0, 10) == 1)
                 {
-                    flip = 24;
+                    flip += 24;
                 }
 
             }
