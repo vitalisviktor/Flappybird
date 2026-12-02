@@ -12,14 +12,18 @@
                     <ColumnDefinition Width="200"/>
                     <ColumnDefinition Width="100"/>
                     <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="100"/>
-                    <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
-            <Rectangle Grid.Column="0" Fill="Gray" Opacity="0.6"/>
-            <Rectangle Grid.Column="1" Fill="Gray" Opacity="0.7"/>
-            <Rectangle Grid.Column="2" Fill="Gray" Opacity="0.8"/>
-            <Rectangle Grid.Column="3" Fill="Gray" Opacity="0.9"/>
-            <Rectangle Grid.Column="4" Fill="Gray" Opacity="0.999"/>
+            <Image Grid.Column="0" Source="/Images/fog.png" Opacity="0.6" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="1" Source="/Images/fog.png" Opacity="0.7" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="2" Source="/Images/fog.png" Opacity="0.8" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="3" Source="/Images/fog.png" Opacity="0.9" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="4" Source="/Images/fog.png" Opacity="0.999" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="5" Source="/Images/fog.png" Opacity="0.999" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
+            <Image Grid.Column="6" Source="/Images/fog.png" Opacity="0.999" Stretch="Fill" Height="700" VerticalAlignment="Center"/>
 
         </Grid>
         <Canvas x:Name="Rain_path" Panel.ZIndex="1"/>

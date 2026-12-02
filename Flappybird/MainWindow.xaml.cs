@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -14,13 +15,12 @@ namespace Flappybird
     public partial class MainWindow : Window
     {
 
-        private DispatcherTimer timer;
 
         private List<string> backgrounds = new List<string>() { "Plains", "Desert", "Rainforest", "Ice" };
         private Random rnd;
         private int tickCount;
         private int fallSpeed;
-
+        private bool lost = false;
         private bool rain = false;
         private int score;
         private List<Image> toBeRemoved;
@@ -28,8 +28,6 @@ namespace Flappybird
         private bool fog = false;
 
         private int jumpStrength;
-        private int skip;
-        private Stopwatch stopwatch;
 
         private int flip;
         private int goingUp;
@@ -55,7 +53,7 @@ namespace Flappybird
         {
             if (rain)
             {
-                if(tickCount % 2 == 0)
+                if (tickCount % 2 == 0)
                 {
                     Image raindrop = new Image();
                     raindrop.Source = new BitmapImage(new Uri("./Images/raindrop.png", UriKind.Relative));
@@ -70,7 +68,7 @@ namespace Flappybird
 
                 }
 
-                foreach(Image i in Rain_path.Children)
+                foreach (Image i in Rain_path.Children)
                 {
                     Canvas.SetTop(i, Canvas.GetTop(i) + 5);
                 }
@@ -79,11 +77,11 @@ namespace Flappybird
                 {
                     rain = false;
                     jumpStrength = 20;
-                    foreach(Image i in Rain_path.Children)
+                    foreach (Image i in Rain_path.Children)
                     {
                         toBeRemoved.Add(i);
                     }
-                    foreach(Image i in toBeRemoved)
+                    foreach (Image i in toBeRemoved)
                     {
                         Rain_path.Children.Remove(i);
                     }
@@ -92,7 +90,7 @@ namespace Flappybird
             }
             else
             {
-                if(!fog && rnd.Next(0, 2500) == 1)
+                if (!fog && rnd.Next(0, 2500) == 1)
                 {
                     rain = true;
                     jumpStrength = 13;
@@ -103,7 +101,7 @@ namespace Flappybird
                 grd_fog.Visibility = Visibility.Visible;
                 fog = true;
             }
-            if (fog && rnd.Next(0,1250) == 1)
+            if (fog && rnd.Next(0, 1250) == 1)
             {
                 grd_fog.Visibility = Visibility.Collapsed;
                 fog = false;
@@ -116,7 +114,7 @@ namespace Flappybird
 
 
 
-            if(Canvas.GetLeft(img_background2) == 0)
+            if (Canvas.GetLeft(img_background2) == 0)
             {
                 Canvas.SetLeft(img_background, 0);
                 Canvas.SetLeft(img_background2, 800);
@@ -135,12 +133,13 @@ namespace Flappybird
 
             if (Canvas.GetTop(lb_Bird) <= -15)
             {
-                MessageBox.Show("Meghaltál", "Vesztes");
+                Lose();
+
 
             }
             else if (Canvas.GetTop(lb_Bird) >= Bird_path.ActualHeight - 20)
             {
-                MessageBox.Show("Meghaltál", "Vesztes");
+                Lose();
 
             }
             else
@@ -177,7 +176,8 @@ namespace Flappybird
                             //Trace.WriteLine(Canvas.GetTop(lb_Bird);
                             if ((p.Height) + Canvas.GetTop(lb_Bird) + lb_Bird.Height >= Pipe_path.ActualHeight + 15)
                             {
-                                MessageBox.Show("Meghaltál", "Vesztes");
+                                Lose();
+
 
 
                             }
@@ -186,7 +186,7 @@ namespace Flappybird
                         {
                             if (p.Height - 15 >= Canvas.GetTop(lb_Bird))
                             {
-                                MessageBox.Show("Meghaltál", "Vesztes");
+                                Lose();
                             }
                         }
                         score++;
@@ -197,6 +197,11 @@ namespace Flappybird
                     Pipe_path.Children.Remove(r);
                 }
                 toBeRemoved.Clear();
+                if (lost)
+                {
+                    Pipe_path.Children.Clear();
+                    lost = false;
+                }
             }
         }
 
@@ -260,7 +265,8 @@ namespace Flappybird
             lbx_backgroundselect.Visibility = Visibility.Collapsed;
             lbl_forbackground.Visibility = Visibility.Collapsed;
             lb_Bird.Visibility = Visibility.Visible;
-
+            img_background.Visibility = Visibility.Visible;
+            img_background2.Visibility = Visibility.Visible;
             switch (lbx_backgroundselect.SelectedIndex)
             {
                 case 0:
@@ -289,6 +295,41 @@ namespace Flappybird
             }
 
             CompositionTarget.Rendering += Tick;
+
+
+
+        }
+        private void Lose()
+        {
+            MessageBox.Show("Meghaltál", "Vesztes");
+            CompositionTarget.Rendering -= Tick;
+            btn_start.Visibility = Visibility.Visible;
+            txbl_GameTitle.Visibility = Visibility.Visible;
+            lbx_backgroundselect.Visibility = Visibility.Visible;
+            lbl_forbackground.Visibility = Visibility.Visible;
+            lb_Bird.Visibility = Visibility.Collapsed;
+            Canvas.SetTop(lb_Bird, 50);
+            img_background.Visibility = Visibility.Collapsed;
+            img_background2.Visibility = Visibility.Collapsed;
+            tickCount = 0;
+            fallSpeed = 1;
+            flip = 0;
+            goingUp = 0;
+            jumpStrength = 20;
+
+            score = 0;
+
+            Canvas.SetLeft(img_background, 0);
+            Canvas.SetLeft(img_background2, 800);
+
+            Rain_path.Children.Clear();
+
+            grd_fog.Visibility = Visibility.Collapsed;
+
+            lost = true;
+
+            rain = false;
+            fog = false;
 
         }
     }

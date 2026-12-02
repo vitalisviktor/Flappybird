@@ -12,6 +12,7 @@
     <None Remove="bird.png" />
     <None Remove="desert.jpg" />
     <None Remove="iceberg.jpg" />
+    <None Remove="Images\fog.png" />
     <None Remove="pipe.png" />
     <None Remove="plains.jpg" />
     <None Remove="raindrop.png" />
@@ -20,6 +21,9 @@
 
   <ItemGroup>
     <Resource Include="Images\desert.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Images\fog.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="Images\iceberg.jpg">
