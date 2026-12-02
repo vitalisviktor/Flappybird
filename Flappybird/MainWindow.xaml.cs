@@ -21,6 +21,7 @@ namespace Flappybird
         private int tickCount;
         private int fallSpeed;
 
+        private int score;
         private List<Image> toBeRemoved;
 
         private int skip;
@@ -49,11 +50,20 @@ namespace Flappybird
             tickCount++;
             lb_Bird.Focus();
 
+            lb_score.Content = $"Score: {score / 30}";
 
 
 
+            if(Canvas.GetLeft(img_background2) == 0)
+            {
+                Canvas.SetLeft(img_background, 0);
+                Canvas.SetLeft(img_background2, 800);
+
+            }
 
 
+            Canvas.SetLeft(img_background2, Canvas.GetLeft(img_background2) - 1);
+            Canvas.SetLeft(img_background, Canvas.GetLeft(img_background) - 1);
 
             if (flip > 0)
             {
@@ -115,10 +125,9 @@ namespace Flappybird
                             if (p.Height - 15 >= Canvas.GetTop(lb_Bird))
                             {
                                 MessageBox.Show("Meghaltál", "Vesztes");
-
-
                             }
                         }
+                        score++;
                     }
                 }
                 foreach (Image r in toBeRemoved)
@@ -193,18 +202,25 @@ namespace Flappybird
             {
                 case 0:
                     img_background.Source = new BitmapImage(new Uri("/plains.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/plains.jpg", UriKind.Relative));
 
                     break;
                 case 1:
                     img_background.Source = new BitmapImage(new Uri("/desert.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/desert.jpg", UriKind.Relative));
+
 
                     break;
                 case 2:
                     img_background.Source = new BitmapImage(new Uri("/rainforest.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/rainforest.jpg", UriKind.Relative));
+
 
                     break;
                 case 3:
                     img_background.Source = new BitmapImage(new Uri("/iceberg.jpg", UriKind.Relative));
+                    img_background2.Source = new BitmapImage(new Uri("/iceberg.jpg", UriKind.Relative));
+
 
                     break;
             }

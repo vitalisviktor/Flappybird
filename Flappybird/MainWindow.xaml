@@ -8,7 +8,10 @@
         Title="Flappy Bird" Height="450" Width="800">
     <Grid>
         <Canvas x:Name="Bird_path">
-            <Image x:Name="img_background" Width="800" Height="435" Stretch="Fill"/>
+            <Image/>
+            <Image x:Name="img_background" Width="800" Height="435" Stretch="Fill" Canvas.Left="0"/>
+            <Image x:Name="img_background2" Width="800" Height="435" Stretch="Fill" Canvas.Left="800"/>
+            <Label x:Name="lb_score" Foreground="White"/>
             <TextBlock x:Name="txbl_GameTitle" Text="Flappy Bird Game" Canvas.Left="170" Canvas.Top="100" FontSize="60"/>
             <Button x:Name="btn_start" Content="Start" Canvas.Top="250" Canvas.Left="350" Width="100" Height="50" Click="btn_start_Click" />
             <ComboBox x:Name="lbx_backgroundselect" Canvas.Left="410" Canvas.Top="203"/>
