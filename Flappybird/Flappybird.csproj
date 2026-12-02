@@ -14,6 +14,7 @@
     <None Remove="iceberg.jpg" />
     <None Remove="pipe.png" />
     <None Remove="plains.jpg" />
+    <None Remove="raindrop.png" />
     <None Remove="rainforest.jpg" />
   </ItemGroup>
 
@@ -34,6 +35,9 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="plains.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="raindrop.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
     <Resource Include="rainforest.jpg">

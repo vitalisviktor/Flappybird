@@ -7,16 +7,31 @@
         mc:Ignorable="d"
         Title="Flappy Bird" Height="450" Width="800">
     <Grid>
+            <Grid x:Name="grd_fog" Height="435" Width="800" Panel.ZIndex="1" Visibility="Collapsed">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+            <Rectangle Grid.Column="0" Fill="Gray" Opacity="0.6"/>
+            <Rectangle Grid.Column="1" Fill="Gray" Opacity="0.7"/>
+            <Rectangle Grid.Column="2" Fill="Gray" Opacity="0.8"/>
+            <Rectangle Grid.Column="3" Fill="Gray" Opacity="0.9"/>
+            <Rectangle Grid.Column="4" Fill="Gray" Opacity="0.999"/>
+
+        </Grid>
+        <Canvas x:Name="Rain_path" Panel.ZIndex="1"/>
         <Canvas x:Name="Bird_path">
-            <Image/>
             <Image x:Name="img_background" Width="800" Height="435" Stretch="Fill" Canvas.Left="0"/>
             <Image x:Name="img_background2" Width="800" Height="435" Stretch="Fill" Canvas.Left="800"/>
-            <Label x:Name="lb_score" Foreground="White"/>
+            <Label x:Name="lb_score" Foreground="White" FontSize="20" FontFamily="Century Schoolbook"/>
             <TextBlock x:Name="txbl_GameTitle" Text="Flappy Bird Game" Canvas.Left="170" Canvas.Top="100" FontSize="60"/>
             <Button x:Name="btn_start" Content="Start" Canvas.Top="250" Canvas.Left="350" Width="100" Height="50" Click="btn_start_Click" />
             <ComboBox x:Name="lbx_backgroundselect" Canvas.Left="410" Canvas.Top="203"/>
             <Label x:Name="lbl_forbackground" Content="Background: " Canvas.Top="200" Canvas.Left="330"/>
-            <Image x:Name="lb_Bird" Height="40" Width="40" Source="/bird.png" Stretch="Uniform" Canvas.Left="50" Canvas.Top="50" KeyDown="lb_Bird_KeyDown" Focusable="True" RenderTransformOrigin="0.5,0.5" Visibility="Hidden" FocusVisualStyle="{x:Null}">
+            <Image x:Name="lb_Bird" Height="40" Width="40" Source="/bird.png" Stretch="Uniform" Canvas.Left="50" Canvas.Top="50" KeyDown="lb_Bird_KeyDown" Focusable="True" RenderTransformOrigin="0.5,0.5" Visibility="Hidden" FocusVisualStyle="{x:Null}" Panel.ZIndex="1">
                 <Image.RenderTransform>
                     <TransformGroup >
                         <ScaleTransform/>

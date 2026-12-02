@@ -21,9 +21,13 @@ namespace Flappybird
         private int tickCount;
         private int fallSpeed;
 
+        private bool rain = false;
         private int score;
         private List<Image> toBeRemoved;
 
+        private bool fog = false;
+
+        private int jumpStrength;
         private int skip;
         private Stopwatch stopwatch;
 
@@ -40,13 +44,71 @@ namespace Flappybird
             fallSpeed = 1;
             flip = 0;
             goingUp = 0;
+            jumpStrength = 20;
 
+            rnd = new Random();
 
 
         }
 
         private void Tick(object? sender, EventArgs e)
         {
+            if (rain)
+            {
+                if(tickCount % 2 == 0)
+                {
+                    Image raindrop = new Image();
+                    raindrop.Source = new BitmapImage(new Uri("./raindrop.png", UriKind.Relative));
+                    raindrop.Width = 15;
+                    raindrop.Height = 25;
+                    raindrop.Stretch = Stretch.Fill;
+                    Canvas.SetLeft(raindrop, rnd.Next(0, 800));
+                    Panel.SetZIndex(raindrop, 1);
+
+                    Rain_path.Children.Add(raindrop);
+                    Canvas.SetTop(raindrop, 0);
+
+                }
+
+                foreach(Image i in Rain_path.Children)
+                {
+                    Canvas.SetTop(i, Canvas.GetTop(i) + 5);
+                }
+
+                if (rnd.Next(0, 1250) == 1)
+                {
+                    rain = false;
+                    jumpStrength = 20;
+                    foreach(Image i in Rain_path.Children)
+                    {
+                        toBeRemoved.Add(i);
+                    }
+                    foreach(Image i in toBeRemoved)
+                    {
+                        Rain_path.Children.Remove(i);
+                    }
+                    toBeRemoved.Clear();
+                }
+            }
+            else
+            {
+                if(!fog && rnd.Next(0, 2500) == 1)
+                {
+                    rain = true;
+                    jumpStrength = 13;
+                }
+            }
+            if (!rain && rnd.Next(0, 2500) == 1)
+            {
+                grd_fog.Visibility = Visibility.Visible;
+                fog = true;
+            }
+            if (fog && rnd.Next(0,1250) == 1)
+            {
+                grd_fog.Visibility = Visibility.Collapsed;
+                fog = false;
+            }
+
             tickCount++;
             lb_Bird.Focus();
 
@@ -134,6 +196,7 @@ namespace Flappybird
                 {
                     Pipe_path.Children.Remove(r);
                 }
+                toBeRemoved.Clear();
             }
         }
 
@@ -144,10 +207,10 @@ namespace Flappybird
             Random rnd = new Random();
             if (e.Key == Key.Space)
             {
-                goingUp = 20;
+                goingUp = jumpStrength;
                 fallSpeed = 1;
 
-                if (rnd.Next(0, 100) == 1)
+                if (rnd.Next(0, 50) == 1)
                 {
                     flip = 24;
                 }
