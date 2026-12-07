@@ -25,12 +25,18 @@ namespace Flappybird
         private int score;
         private List<Image> toBeRemoved;
 
+        private Stopwatch sw;
         private bool fog = false;
 
         private int jumpStrength;
 
         private int flip;
         private int goingUp;
+
+        private double accumulator;
+
+        TimeSpan lastTime;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -43,22 +49,56 @@ namespace Flappybird
             goingUp = 0;
             jumpStrength = 20;
 
+            accumulator = 0;
+
+            lastTime = TimeSpan.Zero;
+
             rnd = new Random();
 
+            sw = new Stopwatch();
+
+            sw.Start();
 
         }
 
-        private void Tick(object? sender, EventArgs e)
+        private void Render(object? sender, EventArgs e)
         {
+            TimeSpan now = sw.Elapsed;
+            
+            double time = (now - lastTime).TotalMilliseconds;
+
+            if (time > 30)
+            {
+                time = 30;
+            }
+
+            accumulator += time;
+
+            while(accumulator >= 1000 / 60)
+            {
+                Tick();
+                accumulator -= (1000 / 60);
+
+            }
+
+            lastTime = now;
+        }
+
+        private void Tick()
+        {
+            
+
             if (rain)
             {
                 if (tickCount % 2 == 0)
                 {
-                    Image raindrop = new Image();
-                    raindrop.Source = new BitmapImage(new Uri("./Images/raindrop.png", UriKind.Relative));
-                    raindrop.Width = 15;
-                    raindrop.Height = 25;
-                    raindrop.Stretch = Stretch.Fill;
+                    Image raindrop = new Image
+                    {
+                        Source = new BitmapImage(new Uri("./Images/raindrop.png", UriKind.Relative)),
+                        Width = 15,
+                        Height = 25,
+                        Stretch = Stretch.Fill
+                    };
                     Canvas.SetLeft(raindrop, rnd.Next(0, 800));
                     Panel.SetZIndex(raindrop, 1);
 
@@ -140,6 +180,7 @@ namespace Flappybird
             }
             else if (Canvas.GetTop(lb_Bird) >= Bird_path.ActualHeight - 20)
             {
+
                 Lose();
                 Pipe_path.Children.Clear();
 
@@ -296,7 +337,8 @@ namespace Flappybird
                     break;
             }
 
-            CompositionTarget.Rendering += Tick;
+            //CompositionTarget.Rendering += Tick;
+            CompositionTarget.Rendering += Render;
 
 
 
@@ -304,7 +346,10 @@ namespace Flappybird
         private void Lose()
         {
             MessageBox.Show("Meghaltál", "Vesztes");
-            CompositionTarget.Rendering -= Tick;
+
+            //CompositionTarget.Rendering -= Tick;
+            CompositionTarget.Rendering -= Render;
+
             btn_start.Visibility = Visibility.Visible;
             txbl_GameTitle.Visibility = Visibility.Visible;
             lbx_backgroundselect.Visibility = Visibility.Visible;
@@ -318,7 +363,7 @@ namespace Flappybird
             flip = 0;
             goingUp = 0;
             jumpStrength = 20;
-
+            
             score = 0;
 
             Canvas.SetLeft(img_background, 0);
