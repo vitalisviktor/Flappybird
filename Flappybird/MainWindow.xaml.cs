@@ -219,7 +219,6 @@ namespace Flappybird
                     {
                         if (Canvas.GetBottom(p) == 0) //lenti
                         {
-                            //Trace.WriteLine(Canvas.GetTop(lb_Bird);
                             if ((p.Height) + Canvas.GetTop(lb_Bird) + lb_Bird.Height >= Pipe_path.ActualHeight + 15)
                             {
                                 Lose();
@@ -340,7 +339,7 @@ namespace Flappybird
                     break;
             }
 
-            //CompositionTarget.Rendering += Tick;
+
             CompositionTarget.Rendering += Render;
 
 
@@ -350,7 +349,7 @@ namespace Flappybird
         {
             MessageBox.Show("Meghaltál", "Vesztes");
 
-            //CompositionTarget.Rendering -= Tick;
+
             CompositionTarget.Rendering -= Render;
 
             btn_start.Visibility = Visibility.Visible;
