@@ -347,7 +347,7 @@ namespace Flappybird
         }
         private void Lose()
         {
-            MessageBox.Show("Meghaltál", "Vesztes");
+            MessageBox.Show("Meghaltál", "Vesztettél", MessageBoxButton.OK, MessageBoxImage.Exclamation);
 
 
             CompositionTarget.Rendering -= Render;
