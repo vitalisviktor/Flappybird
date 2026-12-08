@@ -32,7 +32,7 @@ namespace Flappybird
 
         private int flip;
         private int goingUp;
-
+        private int weatherLength = 0;
         private double accumulator;
 
         TimeSpan lastTime;
@@ -74,10 +74,10 @@ namespace Flappybird
 
             accumulator += time;
 
-            while(accumulator >= 1000 / 60)
+            while(accumulator >= 1000 / 60.0)
             {
                 Tick();
-                accumulator -= (1000 / 60);
+                accumulator -= (1000 / 60.0);
 
             }
 
@@ -112,7 +112,7 @@ namespace Flappybird
                     Canvas.SetTop(i, Canvas.GetTop(i) + 5);
                 }
 
-                if (rnd.Next(0, 1250) == 1)
+                if (rnd.Next(0, 1250) == 1 && weatherLength <= 0)
                 {
                     rain = false;
                     jumpStrength = 20;
@@ -132,20 +132,23 @@ namespace Flappybird
                 if (!fog && rnd.Next(0, 2500) == 1)
                 {
                     rain = true;
+                    weatherLength = 500;
                     jumpStrength = 13;
                 }
             }
             if (!rain && rnd.Next(0, 2500) == 1)
             {
                 grd_fog.Visibility = Visibility.Visible;
+                weatherLength = 500;
                 fog = true;
             }
-            if (fog && rnd.Next(0, 1250) == 1)
+            if (fog && rnd.Next(0, 1250) == 1 && weatherLength <= 0)
             {
                 grd_fog.Visibility = Visibility.Collapsed;
                 fog = false;
             }
-
+            weatherLength--;
+            
             tickCount++;
             lb_Bird.Focus();
 

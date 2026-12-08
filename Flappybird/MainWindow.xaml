@@ -5,7 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Flappybird"
         mc:Ignorable="d"
-        Title="Flappy Bird" Height="450" Width="800">
+        Title="Flappy Bird" Height="450" Width="800"
+        ResizeMode="CanMinimize">
+        
     <Grid>
             <Grid x:Name="grd_fog" Height="435" Width="800" Panel.ZIndex="1" Visibility="Collapsed">
                 <Grid.ColumnDefinitions>
