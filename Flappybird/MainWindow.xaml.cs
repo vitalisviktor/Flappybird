@@ -67,9 +67,9 @@ namespace Flappybird
             
             double time = (now - lastTime).TotalMilliseconds;
 
-            if (time > 30)
+            if (time > 50)
             {
-                time = 30;
+                time = 50;
             }
 
             accumulator += time;
@@ -365,7 +365,7 @@ namespace Flappybird
             flip = 0;
             goingUp = 0;
             jumpStrength = 20;
-            
+            bird_rotation.Angle = 0;
             score = 0;
 
             Canvas.SetLeft(img_background, 0);
