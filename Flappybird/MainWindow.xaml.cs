@@ -71,7 +71,6 @@ namespace Flappybird
             {
                 time = 50;
             }
-
             accumulator += time;
 
             while(accumulator >= 1000 / 60.0)
@@ -219,7 +218,7 @@ namespace Flappybird
                     {
                         if (Canvas.GetBottom(p) == 0) //lenti
                         {
-                            if ((p.Height) + Canvas.GetTop(lb_Bird) + lb_Bird.Height >= Pipe_path.ActualHeight + 15)
+                            if ((p.Height) + Canvas.GetTop(lb_Bird) + lb_Bird.Height >= Pipe_path.ActualHeight + 15 && !lost)
                             {
                                 Lose();
 
@@ -229,7 +228,7 @@ namespace Flappybird
                         }
                         else //fenti
                         {
-                            if (p.Height - 15 >= Canvas.GetTop(lb_Bird))
+                            if (p.Height - 15 >= Canvas.GetTop(lb_Bird) && !lost)
                             {
                                 Lose();
                             }
